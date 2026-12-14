@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827">
+<title>BS vánoční kvíz</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#19283d;--panel2:#0e1a2b;--border:#344963;--text:#f7f8fb;--muted:#aab8ca;--blue:#0798d4;--red:#ed1b2f;--green:#32c48d;--gold:#e4b85d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263e5c 0,#101827 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(760px,100%);margin:auto;padding:14px 16px 42px}.logos{display:flex;align-items:center;justify-content:center;gap:clamp(18px,7vw,64px);padding:8px 0 17px}.logos img{display:block;width:min(38vw,218px);height:70px;object-fit:contain}h1{text-align:center;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:0 0 6px}.subtitle{text-align:center;color:var(--muted);margin:0 0 25px}
+.card{background:linear-gradient(145deg,#1b2b42,#142033);border:1px solid var(--border);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0005}.center{text-align:center}.tag{display:inline-block;border:1px solid #536985;border-radius:99px;padding:5px 12px;color:#cbd8e8;font-size:12px;font-weight:750;letter-spacing:.08em}h2{font-size:clamp(21px,4vw,28px);margin:14px 0 5px}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:20px 0 8px}input{width:100%;border:1px solid #536985;border-radius:13px;background:var(--panel2);color:white;font:inherit;padding:15px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0798d433}
+button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;background:linear-gradient(90deg,#078fc9,#0875ae);color:white;font:700 16px system-ui;cursor:pointer;padding:12px 16px}button.secondary{background:#30445f;border:1px solid #506782}button.danger{background:#8c2634}button:disabled{opacity:.42;cursor:not-allowed}.note{font-size:13px;color:var(--muted);text-align:center;margin:15px 0 0}.wait{margin-top:18px;border-radius:13px;background:var(--panel2);padding:14px;text-align:center;color:#cad7e7}.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row button{width:auto;min-width:130px}.question{font-size:clamp(21px,4.6vw,30px);font-weight:750;line-height:1.22;margin:18px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{min-height:62px;text-align:left;background:#263a54;border:1px solid #526985;border-radius:14px;padding:14px;font-weight:650}.option.selected{outline:3px solid var(--blue);background:#16425b}.timer{font-size:clamp(42px,11vw,64px);font-weight:850;font-variant-numeric:tabular-nums;line-height:1;margin:10px 0;color:var(--green)}.timer.urgent{color:#ff7373}.track{height:9px;background:#334760;border-radius:99px;overflow:hidden}.track>div{height:100%;background:var(--green);width:100%;transition:width .1s linear}.status{border-radius:12px;background:var(--panel2);padding:13px;margin-top:15px;text-align:center}.admin-list{display:grid;gap:8px;margin-top:12px}.player{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--panel2)}.small{font-size:13px;color:var(--muted)}.divider{border:0;border-top:1px solid #344963;margin:20px 0}.footer{text-align:center;margin-top:20px}.footer button{background:transparent;color:#9eb0c8;text-decoration:underline;font-size:13px;min-height:36px;margin:0;width:auto}.error{color:#ffaaaa}.success{color:#8ee4c3}
+@media(max-width:520px){main{padding:8px 12px 30px}.logos{padding:7px 0 13px}.logos img{height:57px}.card{border-radius:18px}.options{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}.row button{width:100%}.option{min-height:56px}}
+</style>
+</head>
+<body><main>
+<div class="logos" aria-label="Loga BScom a BSshop"><img src="bscom.webp" alt="bscom"><img src="bsshop.webp" alt="bsshop"></div>
+<h1>BS vánoční kvíz</h1><p class="subtitle">Firemní vánoční soutěž</p>
+<section class="card" id="participant">
+  <div id="joinView"><div class="center"><span class="tag">VÍTEJ V SOUTĚŽI</span></div><h2 class="center">Připrav se na kvíz!</h2><p class="center muted">Zadej své jméno a počkej, až moderátor spustí první otázku.</p><form id="joinForm"><label for="playerName">Tvoje jméno</label><input id="playerName" maxlength="40" autocomplete="name" placeholder="Např. Jana" required><button type="submit" id="joinBtn">Připojit se ke kvízu</button></form></div>
+  <div id="waitingView" class="hidden center"><span class="tag">PŘIPOJENO</span><h2 id="greeting">Čekáme na moderátora…</h2><p class="muted">Až moderátor povolí otázku, zobrazí se automaticky zde.</p><div class="wait">Zatím není spuštěna žádná otázka.</div></div>
+  <div id="questionView" class="hidden"><div class="row"><span class="tag" id="questionNo">OTÁZKA 1 / 15</span><span class="small" id="playerLabel"></span></div><div class="center"><div class="small">ZBÝVAJÍCÍ ČAS</div><div class="timer" id="timer">10</div><div class="track"><div id="timerBar"></div></div></div><div class="question" id="questionText"></div><div class="options" id="options"></div><div class="status" id="answerStatus" aria-live="polite">Vyber jednu odpověď.</div></div>
+  <div id="finishedView" class="hidden center"><span class="tag">KVÍZ UKONČEN</span><h2>Děkujeme za účast!</h2><p class="muted">Výsledky vyhlašuje moderátor. Průběžné pořadí účastníci neuvidí.</p></div>
+  <div id="configError" class="status error hidden">Nepodařilo se spojit s kvízem. Zkus obnovit stránku.</div>
+</section>
+<section class="card hidden" id="adminLogin"><div class="center"><span class="tag">MODERÁTOR</span><h2>Vstup do administrace</h2><p class="muted">Zadej soukromý administrační kód.</p></div><form id="adminForm"><label for="adminPin">Administrační kód</label><input id="adminPin" type="password" autocomplete="current-password" required><button type="submit">Otevřít administraci</button></form><div class="status error hidden" id="adminError"></div></section>
+<section class="card hidden" id="adminPanel"><div class="row"><div><span class="tag">ADMINISTRACE</span><h2>Ovládání kvízu</h2></div><button class="secondary" id="logoutAdmin">Odhlásit</button></div><p class="muted" id="adminPhase">Kvíz čeká na zahájení.</p><div id="adminTimerBox" class="wait hidden">Do konce odpovídání: <strong id="adminTimer">10 s</strong><div class="track" style="margin-top:8px"><div id="adminTimerBar"></div></div></div><div class="row"><div><div class="small">PŘIPOJENÍ ÚČASTNÍCI</div><div class="timer" id="playerCount">0</div></div><div><div class="small">ODPOVĚDI V KOLE</div><div class="timer" id="answeredCount">0</div></div></div><button id="nextQuestion">Spustit 1. otázku</button><button class="secondary" id="refreshAdmin">Aktualizovat přehled</button><hr class="divider"><h3>Účastníci a průběžné body</h3><div id="adminPlayers" class="admin-list"></div><div id="finalResults" class="hidden"><hr class="divider"><h3>Konečné pořadí</h3><div id="leaderboard" class="admin-list"></div></div><button class="danger" id="resetQuiz">Resetovat kvíz</button><p class="note">Tento přehled je dostupný pouze po zadání administračního kódu.</p></section>
+<div class="footer"><button id="adminLink" type="button">Vstup pro moderátora</button></div>
+</main>
+<script>
+// Public project settings. The publishable key is intended for browser use; never put a Supabase secret key here.
+const SUPABASE_URL = 'https://udiyvvltfgxmbcfhqksh.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bVvuGrHpwI_rikCwJa314Q_U7cO0C9h';
+const API = SUPABASE_URL + '/functions/v1/quiz-api';
+const $ = s => document.querySelector(s);
+let playerToken = sessionStorage.getItem('bsq_player_token') || '';
+let playerName = sessionStorage.getItem('bsq_player_name') || '';
+let adminPin = '';
+let currentState = null;
+let selected = null;
+let answered = false;
+let answerPending = false;
+let serverOffsetMs = 0;
+let lastQuestionNumber = null;
+let pollBusy = false;
+async function callApi(action, body={}, pin=''){
+  const headers={'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY};
+  if(pin) headers['x-admin-pin']=pin;
+  const response=await fetch(API,{method:'POST',headers,body:JSON.stringify({action,...body})});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok) throw new Error(data.error || data.message || 'Požadavek se nepodařilo dokončit.');
+  return data;
+}
+function show(id){['participant','adminLogin','adminPanel'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));}
+function participantView(which){['joinView','waitingView','questionView','finishedView','configError'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==which));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderState(state){currentState=state;serverOffsetMs=Date.now()-new Date(state?.server_now||Date.now()).getTime();const phase=state?.status||'waiting';
+ if(!playerToken){participantView('joinView');return;}
+ if(phase==='finished'){participantView('finishedView');return;}
+ if(phase!=='question'){participantView('waitingView');return;}
+ if(lastQuestionNumber!==state.question_number){lastQuestionNumber=state.question_number;selected=null;answered=false;answerPending=false;$('#answerStatus').textContent='Vyber jednu odpověď.';}
+ $('#questionNo').textContent=`OTÁZKA ${state.question_number} / ${state.total_questions||15}`;$('#playerLabel').textContent=playerName;$('#questionText').textContent=state.question_text||'';
+ const list=$('#options');list.replaceChildren();(state.options||[]).forEach(o=>{const b=document.createElement('button');b.type='button';b.className='option'+(selected===o.value?' selected':'');b.disabled=answered||answerPending||(Date.now()-serverOffsetMs)>=new Date(state.ends_at).getTime();b.textContent=o.label;b.addEventListener('click',()=>submitAnswer(o.value));list.appendChild(b);});
+ participantView('questionView');updateTimer();
+}
+function updateTimer(){if(!currentState||currentState.status!=='question'){if($('#adminTimerBox'))$('#adminTimerBox').classList.add('hidden');return;}const end=new Date(currentState.ends_at).getTime();const ms=Math.max(0,end-(Date.now()-serverOffsetMs));const secs=Math.ceil(ms/1000);$('#timer').textContent=String(secs);$('#timer').classList.toggle('urgent',secs<=3);$('#timerBar').style.width=(ms/10000*100)+'%';if($('#adminTimerBox')){$('#adminTimerBox').classList.remove('hidden');$('#adminTimer').textContent=secs+' s';$('#adminTimerBar').style.width=(ms/10000*100)+'%';}if(ms<=0){$('#answerStatus').textContent=answered?'Odpověď je zaznamenána.':'Čas vypršel. Počkej na další otázku.';$('#options').querySelectorAll('button').forEach(b=>b.disabled=true);}}
+async function submitAnswer(value){if(answered||answerPending||!currentState)return;answerPending=true;selected=value;$('#options').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('selected',b.textContent===((currentState.options||[]).find(o=>o.value===value)||{}).label)});$('#answerStatus').textContent='Odesílám odpověď…';try{await callApi('submit',{token:playerToken,choice:value});answered=true;answerPending=false;$('#answerStatus').textContent='Odpověď zaznamenána. Čekej na další otázku.';$('#answerStatus').classList.add('success');}catch(e){answerPending=false;$('#answerStatus').textContent=e.message;$('#answerStatus').classList.add('error');if(Date.now()-serverOffsetMs<new Date(currentState.ends_at).getTime())renderState(currentState);}}
+$('#joinForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#playerName').value.trim();if(!name)return;$('#joinBtn').disabled=true;try{const r=await callApi('join',{name});playerToken=r.token;playerName=name;sessionStorage.setItem('bsq_player_token',playerToken);sessionStorage.setItem('bsq_player_name',playerName);await refreshState();}catch(e){$('#configError').textContent=e.message;participantView('configError');}finally{$('#joinBtn').disabled=false;}});
+async function refreshState(){if(pollBusy)return;pollBusy=true;try{const s=await callApi('state');if(playerToken){try{const ps=await callApi('player_state',{token:playerToken});if(ps.player_name)playerName=ps.player_name;if(ps.answered_current)answered=true;}catch{playerToken='';sessionStorage.removeItem('bsq_player_token');sessionStorage.removeItem('bsq_player_name');}}renderState(s);}catch(e){if(!playerToken){$('#configError').textContent='Kvíz zatím není nasazený na serveru. Počkej na pokyny moderátora.';participantView('configError');}}finally{pollBusy=false;}}
+$('#adminLink').addEventListener('click',()=>{show('adminLogin');$('#adminError').classList.add('hidden');});
+$('#adminForm').addEventListener('submit',async e=>{e.preventDefault();adminPin=$('#adminPin').value;try{await refreshAdmin();show('adminPanel');}catch(err){$('#adminError').textContent=err.message;$('#adminError').classList.remove('hidden');adminPin='';}});
+$('#logoutAdmin').addEventListener('click',()=>{adminPin='';show('participant');});
+async function refreshAdmin(){const s=await callApi('admin_state',{},adminPin);$('#adminPhase').textContent=s.status==='waiting'?'Kvíz čeká na zahájení.':s.status==='finished'?'Kvíz je ukončen.':'Právě běží otázka '+s.question_number+'.';$('#playerCount').textContent=s.players.length;$('#answeredCount').textContent=s.answered_current;
+ const box=$('#adminPlayers');box.replaceChildren();s.players.forEach(p=>{const d=document.createElement('div');d.className='player';const left=document.createElement('span');left.textContent=p.name;const right=document.createElement('strong');right.textContent=`${p.score} b. · ${p.answered_current?'odpověděl/a':'čeká'}`;d.append(left,right);box.append(d);});
+ $('#nextQuestion').textContent=s.status==='waiting'?'Spustit 1. otázku':s.status==='finished'?'Kvíz dokončen':'Spustit další otázku';$('#nextQuestion').disabled=s.status==='question'&&new Date(s.ends_at).getTime()>(Date.now()-serverOffsetMs);$('#finalResults').classList.toggle('hidden',s.status!=='finished');const lb=$('#leaderboard');lb.replaceChildren();(s.leaderboard||[]).forEach((p,i)=>{const d=document.createElement('div');d.className='player';const a=document.createElement('span');a.textContent=`${i+1}. ${p.name}`;const b=document.createElement('strong');b.textContent=p.score+' bodů';d.append(a,b);lb.append(d);});currentState=s;}
+$('#nextQuestion').addEventListener('click',async()=>{try{await callApi('next_question',{},adminPin);await refreshAdmin();await refreshState();}catch(e){alert(e.message);}});
+$('#refreshAdmin').addEventListener('click',async()=>{try{await refreshAdmin();}catch(e){alert(e.message);}});
+$('#resetQuiz').addEventListener('click',async()=>{if(!confirm('Opravdu chceš vymazat účastníky a výsledky a připravit nový kvíz?'))return;try{await callApi('reset',{},adminPin);playerToken='';playerName='';sessionStorage.removeItem('bsq_player_token');sessionStorage.removeItem('bsq_player_name');lastQuestionNumber=null;await refreshAdmin();await refreshState();}catch(e){alert(e.message);}});
+setInterval(()=>{updateTimer();},100);setInterval(refreshState,1200);setInterval(()=>{if(adminPin&&!$('#adminPanel').classList.contains('hidden'))refreshAdmin().catch(()=>{});},1800);
+refreshState();
+</script></body></html>
