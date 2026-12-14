@@ -5,8 +5,8 @@
 <title>BS vánoční kvíz</title>
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#19283d;--panel2:#0e1a2b;--border:#344963;--text:#f7f8fb;--muted:#aab8ca;--blue:#0798d4;--red:#ed1b2f;--green:#32c48d;--gold:#e4b85d}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263e5c 0,#101827 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(760px,100%);margin:auto;padding:14px 16px 42px}.logos{display:flex;align-items:center;justify-content:center;gap:clamp(18px,7vw,64px);padding:8px 0 17px}.logos img{display:block;width:min(38vw,218px);height:70px;object-fit:contain}h1{text-align:center;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:0 0 6px}.subtitle{text-align:center;color:var(--muted);margin:0 0 25px}
+*{box-sizing:border-box}html,body{ -webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{ -webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#263e5c 0,#101827 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(760px,100%);margin:auto;padding:14px 16px 42px}.logos{display:flex;align-items:center;justify-content:center;gap:clamp(18px,7vw,64px);padding:8px 0 17px}.logos img{display:block;width:min(38vw,218px);height:70px;object-fit:contain}h1{text-align:center;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:0 0 25px}
 .card{background:linear-gradient(145deg,#1b2b42,#142033);border:1px solid var(--border);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0005}.center{text-align:center}.tag{display:inline-block;border:1px solid #536985;border-radius:99px;padding:5px 12px;color:#cbd8e8;font-size:12px;font-weight:750;letter-spacing:.08em}h2{font-size:clamp(21px,4vw,28px);margin:14px 0 5px}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:20px 0 8px}input{width:100%;border:1px solid #536985;border-radius:13px;background:var(--panel2);color:white;font:inherit;padding:15px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0798d433}
 button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;background:linear-gradient(90deg,#078fc9,#0875ae);color:white;font:700 16px system-ui;cursor:pointer;padding:12px 16px}button.secondary{background:#30445f;border:1px solid #506782}button.danger{background:#8c2634}button:disabled{opacity:.42;cursor:not-allowed}.note{font-size:13px;color:var(--muted);text-align:center;margin:15px 0 0}.wait{margin-top:18px;border-radius:13px;background:var(--panel2);padding:14px;text-align:center;color:#cad7e7}.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row button{width:auto;min-width:130px}.question{font-size:clamp(21px,4.6vw,30px);font-weight:750;line-height:1.22;margin:18px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{min-height:62px;text-align:left;background:#263a54;border:1px solid #526985;border-radius:14px;padding:14px;font-weight:650}.option.selected{outline:3px solid var(--blue);background:#16425b}.timer{font-size:clamp(42px,11vw,64px);font-weight:850;font-variant-numeric:tabular-nums;line-height:1;margin:10px 0;color:var(--green)}.timer.urgent{color:#ff7373}.track{height:9px;background:#334760;border-radius:99px;overflow:hidden}.track>div{height:100%;background:var(--green);width:100%;transition:width .1s linear}.status{border-radius:12px;background:var(--panel2);padding:13px;margin-top:15px;text-align:center}.admin-list{display:grid;gap:8px;margin-top:12px}.player{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--panel2)}.small{font-size:13px;color:var(--muted)}.divider{border:0;border-top:1px solid #344963;margin:20px 0}.footer{text-align:center;margin-top:20px}.footer button{background:transparent;color:#9eb0c8;text-decoration:underline;font-size:13px;min-height:36px;margin:0;width:auto}.error{color:#ffaaaa}.success{color:#8ee4c3}
 @media(max-width:520px){main{padding:8px 12px 30px}.logos{padding:7px 0 13px}.logos img{height:57px}.card{border-radius:18px}.options{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}.row button{width:100%}.option{min-height:56px}}
@@ -14,7 +14,7 @@ button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;ba
 </head>
 <body><main>
 <div class="logos" aria-label="Loga BScom a BSshop"><img src="bscom.webp" alt="bscom"><img src="bsshop.webp" alt="bsshop"></div>
-<h1>BS vánoční kvíz</h1><p class="subtitle">Firemní vánoční soutěž</p>
+<h1>BS vánoční kvíz</h1>
 <section class="card" id="participant">
   <div id="joinView"><div class="center"><span class="tag">VÍTEJ V SOUTĚŽI</span></div><h2 class="center">Připrav se na kvíz!</h2><p class="center muted">Zadej své jméno a počkej, až moderátor spustí první otázku.</p><form id="joinForm"><label for="playerName">Tvoje jméno</label><input id="playerName" maxlength="40" autocomplete="name" placeholder="Např. Jana" required><button type="submit" id="joinBtn">Připojit se ke kvízu</button></form></div>
   <div id="waitingView" class="hidden center"><span class="tag">PŘIPOJENO</span><h2 id="greeting">Čekáme na moderátora…</h2><p class="muted">Až moderátor povolí otázku, zobrazí se automaticky zde.</p><div class="wait">Zatím není spuštěna žádná otázka.</div></div>
@@ -28,6 +28,14 @@ button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:13px;ba
 </main>
 <script>
 // Public project settings. The publishable key is intended for browser use; never put a Supabase secret key here.
+// Zamezit běžnému kopírování textů aplikace. Textová pole zůstávají normálně editovatelná.
+document.addEventListener('copy', event => event.preventDefault());
+document.addEventListener('cut', event => event.preventDefault());
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('selectstart', event => {
+  if (!event.target.closest('input, textarea')) event.preventDefault();
+});
+
 const SUPABASE_URL = 'https://udiyvvltfgxmbcfhqksh.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_bVvuGrHpwI_rikCwJa314Q_U7cO0C9h';
 const API = SUPABASE_URL + '/functions/v1/quiz-api';
